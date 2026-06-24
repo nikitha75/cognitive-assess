@@ -1,0 +1,143 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  padding: 50px;
+  background: #f2e1cf;
+  font-family: Arial, sans-serif;
+}
+
+.carousel {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.heading {
+  color: #932922;
+  font-size: 35px;
+  text-align: center;
+  padding: 20px;
+  letter-spacing: 1px;
+}
+
+.content {
+  font-size: 14px;
+  color: #454545;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 15px;
+  font-size: 24px;
+}
+
+.cards-container {
+  height: 400px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cards {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card {
+  flex: 0 0 calc((100% - 20px) / 3);
+  height: 350px;
+  border: 10px solid #f1e9e3;
+  border-radius: 30px;
+  background: white;
+  background: url(https://campaigns.icicibank.com/credit-card/noFee/dist/img/privilages_bg2.webp);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.5s ease;
+  opacity: 0.4;
+  transform: scale(0.85);
+  box-shadow:
+    0 0 10px rgba(141, 137, 137, 0.8),
+    0 0 20px rgba(127, 125, 125, 0.986);
+}
+
+.card.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 5;
+  background: url(https://campaigns.icicibank.com/credit-card/noFee/dist/img/privilages_bg4.webp);
+}
+
+.card h3 {
+  color: #e85a0d;
+  font-size: 30px;
+  text-align: center;
+  padding-top: 10px;
+}
+
+.left-card {
+  transform: perspective(1000px) rotateY(30deg) scale(0.85);
+}
+
+.right-card {
+  transform: perspective(1000px) rotateY(-30deg) scale(0.85);
+}
+
+.no-perspective.left-card,
+.no-perspective.right-card {
+  transform: scale(0.85) !important;
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  font-size: 50px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.prev {
+  left: -10px;
+  color: #952a22;
+}
+
+.next {
+  right: -10px;
+  color: #952a22;
+}
+
+@media (max-width: 768px) {
+  .card {
+    height: 280px;
+    width: 100px;
+  }
+
+  .nav {
+    font-size: 35px;
+  }
+
+  .prev {
+    left: 0;
+  }
+
+  .next {
+    right: 0;
+  }
+
+  .left-card {
+    transform: perspective(1000px) rotateY(15deg) scale(0.8);
+  }
+
+  .right-card {
+    transform: perspective(1000px) rotateY(-15deg) scale(0.8);
+  }
+}
